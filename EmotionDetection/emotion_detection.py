@@ -1,4 +1,6 @@
 """Emotion detection using the Watson NLP Emotion Predict service."""
+import json
+
 import requests
 
 def emotion_detector(text_to_analyze):
@@ -30,4 +32,5 @@ def emotion_detector(text_to_analyze):
     # The dominant emotion is the one with the highest score
     result['dominant_emotion'] = max(result, key=result.get)
     
-    return response.text
+    return result
+    
